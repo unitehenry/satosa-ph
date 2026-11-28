@@ -32,8 +32,8 @@ npx --yes single-file-cli \
 sed -z -E -i 's#<button\b[^>]*>[[:space:]]*(see|show)[[:space:]]+less[[:space:]]*</button>##Ig' "$OUT"
 grep -qiE '>(see|show) less<' "$OUT" && echo "warning: dead toggle still present" >&2
 
-# publish a copy next to the script (dist/ is git-ignored, this one is committed)
-PUBLISHED="$HERE/satosa-producthunt.html"
+# publish a copy next to the script as index.html, so GitHub Pages serves it
+PUBLISHED="$HERE/index.html"
 [ "$OUT" -ef "$PUBLISHED" ] || cp "$OUT" "$PUBLISHED"
 
 echo "wrote $PUBLISHED"
